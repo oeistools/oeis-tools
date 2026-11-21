@@ -40,16 +40,23 @@ def create_bfile(
     A b-file contains values of an integer sequence in the form:
     n a(n), one pair per line.
 
-    Args:
-        oeis_id (str): The OEIS identifier (e.g., 'A213676').
-        data (list[int]): Sequence values to write to the b-file.
-        offset (int): The starting index (n) for the sequence. Defaults to 1.
-        output_path (str, optional): The directory or exact file path to save
-            the b-file. If None, it saves to the current working directory
-            using the standard b-file name (e.g., 'b213676.txt').
+    Parameters
+    ----------
+    oeis_id : str
+        The OEIS identifier (e.g., 'A213676').
+    data : list[int]
+        Sequence values to write to the b-file.
+    offset : int
+        The starting index (n) for the sequence. Defaults to 1.
+    output_path : str, optional
+        The directory or exact file path to save the b-file. If None, it
+        saves to the current working directory using the standard b-file
+        name (e.g., 'b213676.txt').
 
-    Returns:
-        str: The path to the created b-file.
+    Returns
+    -------
+    str
+        The path to the created b-file.
     """
     filename = oeis_bfile(oeis_id)
     if output_path is None:
@@ -76,12 +83,20 @@ class BFile:
     n a(n), one pair per line. This class fetches the b-file from
     the OEIS website and parses its contents into a list of integers.
 
-    Attributes:
-        oeis_id (str): The OEIS identifier (e.g., 'A000045').
-        filename (str): The b-file name (e.g., 'bA000045.txt').
-        url (str): The URL where the b-file can be downloaded.
-        bfile_data (list[int] or None): Parsed sequence values from the
-            b-file, or None if the b-file could not be retrieved or parsed.
+    Attributes
+    ----------
+    oeis_id : str
+        The OEIS identifier (e.g., 'A000045').
+    filename : str
+        The b-file name (e.g., 'bA000045.txt').
+    url : str
+        The URL where the b-file can be downloaded.
+    indices : list[int] or None
+        Indices n of the b-file lines, or None until the data is parsed
+        or if it could not be.
+    data : list[int] or None
+        Parsed sequence values from the
+        b-file, or None if the b-file could not be retrieved or parsed.
     """
 
     def __init__(self, oeis_id: str) -> None:
@@ -95,8 +110,10 @@ class BFile:
         """
         Fetch and parse the b-file into a list of integers.
 
-        Returns:
-            list[int] or None: Parsed sequence values, or None on failure.
+        Returns
+        -------
+        list[int] or None
+            Parsed sequence values, or None on failure.
         """
         try:
             response = requests.get(self.url, timeout=10)
@@ -126,8 +143,10 @@ class BFile:
         """
         Return the local filename of the OEIS b-file.
 
-        Returns:
-            str: The b-file filename (e.g., 'bA000045.txt').
+        Returns
+        -------
+        str
+            The b-file filename (e.g., 'bA000045.txt').
         """
         return self.filename
 
@@ -135,8 +154,10 @@ class BFile:
         """
         Return the URL of the OEIS b-file.
 
-        Returns:
-            str: The full URL pointing to the b-file on oeis.org.
+        Returns
+        -------
+        str
+            The full URL pointing to the b-file on oeis.org.
         """
         return self.url
 
@@ -144,9 +165,11 @@ class BFile:
         """
         Return the numeric data parsed from the OEIS b-file.
 
-        Returns:
-            list[int] or None: A list of sequence values extracted from the
-            b-file, or None if the b-file could not be fetched or parsed.
+        Returns
+        -------
+        list[int] or None
+            A list of sequence values extracted from the b-file, or None if
+            the b-file could not be fetched or parsed.
         """
         return self.data
 
@@ -154,8 +177,10 @@ class BFile:
         """
         Return index values parsed from the OEIS b-file first column.
 
-        Returns:
-            list[int] or None: A list of b-file indices, or None when parsing failed.
+        Returns
+        -------
+        list[int] or None
+            A list of b-file indices, or None when parsing failed.
         """
         return self.indices
 
@@ -171,25 +196,37 @@ class BFile:
         """
         Plot parsed b-file values against their index.
 
-        Args:
-            n (int | None): Number of leading data points to plot. When ``None``,
-                all available points are plotted.
-            show (bool): Call ``matplotlib.pyplot.show()`` when True.
-            ax: Optional matplotlib Axes object to plot into.
-            return_ax (bool): Return the matplotlib Axes when True. Defaults to
-                False to avoid notebook output noise.
-            plot_style (str): Plot style for the data. Supported values:
-                ``"line"`` (default), ``"joined"``, or ``"scatter"``.
-            **plot_kwargs: Keyword arguments forwarded to ``ax.plot`` or
-                ``ax.scatter`` depending on ``plot_style``.
+        Parameters
+        ----------
+        n : int or None
+            Number of leading data points to plot. When ``None``,
+            all available points are plotted.
+        show : bool
+            Call ``matplotlib.pyplot.show()`` when True.
+        ax : Any
+            Optional matplotlib Axes object to plot into.
+        return_ax : bool
+            Return the matplotlib Axes when True. Defaults to
+            False to avoid notebook output noise.
+        plot_style : str
+            Plot style for the data. Supported values:
+            ``"line"`` (default), ``"joined"``, or ``"scatter"``.
+        **plot_kwargs : Any
+            Keyword arguments forwarded to ``ax.plot`` or
+            ``ax.scatter`` depending on ``plot_style``.
 
-        Returns:
-            matplotlib.axes.Axes | None: The axes when ``return_ax=True``;
+        Returns
+        -------
+        matplotlib.axes.Axes or None
+            The axes when ``return_ax=True``;
             otherwise ``None``.
 
-        Raises:
-            ValueError: If no b-file data is available.
-            ImportError: If ``matplotlib`` is not installed.
+        Raises
+        ------
+        ValueError
+            If no b-file data is available.
+        ImportError
+            If ``matplotlib`` is not installed.
         """
         values = self.get_bfile_data()
         if not values:

@@ -38,6 +38,7 @@ class DummyBinaryResponse:
         self._error = error
 
     def raise_for_status(self):
+        """Raise the configured HTTP error when present."""
         if self._error:
             raise self._error
         return None
@@ -59,7 +60,7 @@ class DummyBFile:
         return "https://oeis.org/A000001/b000001.txt"
 
     def get_bfile_data(self):
-        """Default to no parsed b-file data."""
+        """Return no parsed b-file data (the default)."""
         return None
 
 
