@@ -67,13 +67,18 @@ OEIS_KEYWORD_DESCRIPTIONS = {
 def check_id(oeis_id: str) -> bool:
     """
     Check if the OEIS ID is valid.
+
     It must start with 'A' followed by exactly 6 digits.
 
-    Args:
-        oeis_id (str): The ID to check.
+    Parameters
+    ----------
+    oeis_id : str
+        The ID to check.
 
-    Returns:
-        bool: True if valid, False otherwise.
+    Returns
+    -------
+    bool
+        True if valid, False otherwise.
     """
     if not isinstance(oeis_id, str):
         return False
@@ -88,14 +93,20 @@ def oeis_bfile(oeis_id: str) -> str:
     The b-file is a text file containing the sequence data.
     The filename format is 'b' followed by the 6-digit number and '.txt'.
 
-    Args:
-        oeis_id (str): A valid OEIS ID, e.g., 'A000001'.
+    Parameters
+    ----------
+    oeis_id : str
+        A valid OEIS ID, e.g., 'A000001'.
 
-    Returns:
-        str: The b-file filename, e.g., 'b000001.txt'.
+    Returns
+    -------
+    str
+        The b-file filename, e.g., 'b000001.txt'.
 
-    Raises:
-        ValueError: If the oeis_id is not in the correct format.
+    Raises
+    ------
+    ValueError
+        If the oeis_id is not in the correct format.
     """
     if not check_id(oeis_id):
         raise ValueError(f"Invalid OEIS ID: {oeis_id}")
@@ -109,17 +120,23 @@ def oeis_url(oeis_id: str, fmt: str | None = None) -> str:
     """
     Generate the OEIS webpage URL for a given OEIS ID.
 
-    Args:
-        oeis_id (str): The OEIS ID, e.g., 'A000001'.
-        fmt (str, optional): The format of the response.
-            - 'json': JSON search URL.
-            - 'text': Text search URL.
-            - 'bfile': b-file URL.
-            - 'graph': OEIS graph image URL (PNG).
-            - None: Standard webpage URL.
+    Parameters
+    ----------
+    oeis_id : str
+        The OEIS ID, e.g., 'A000001'.
+    fmt : str, optional
+        The format of the response.
 
-    Returns:
-        str: The URL.
+        - 'json': JSON search URL.
+        - 'text': Text search URL.
+        - 'bfile': b-file URL.
+        - 'graph': OEIS graph image URL (PNG).
+        - None: Standard webpage URL.
+
+    Returns
+    -------
+    str
+        The URL.
     """
     normalized_fmt = fmt.strip().lower() if isinstance(fmt, str) else fmt
 
@@ -137,11 +154,15 @@ def oeis_keyword_description(keyword_tag: str | None) -> str | None:
     """
     Return the OEIS wiki description for a keyword tag.
 
-    Args:
-        keyword_tag (str): OEIS keyword tag, e.g. ``"nonn"``.
+    Parameters
+    ----------
+    keyword_tag : str or None
+        OEIS keyword tag, e.g. ``"nonn"``.
 
-    Returns:
-        str or None: Keyword description, or ``None`` if the tag is unknown.
+    Returns
+    -------
+    str or None
+        Keyword description, or ``None`` if the tag is unknown.
     """
     if keyword_tag is None:
         return None
