@@ -39,7 +39,7 @@ def test_oeis_bfile_builds_expected_filename():
 
 
 def test_oeis_bfile_raises_for_invalid_id():
-    """Raise ``ValueError`` when b-file is requested for an invalid ID."""
+    """Raise ``ValueError`` for the b-file of an invalid ID."""
     with pytest.raises(ValueError, match="Invalid OEIS ID"):
         oeis_bfile("A123")
 
@@ -47,16 +47,27 @@ def test_oeis_bfile_raises_for_invalid_id():
 def test_oeis_url_builds_supported_formats():
     """Generate valid OEIS URLs for default and known formats."""
     assert oeis_url("A000001") == f"{OEIS_URL}/A000001"
-    assert oeis_url("A000001", fmt="json") == f"{OEIS_URL}/search?q=id:A000001&fmt=json"
-    assert oeis_url("A000001", fmt="text") == f"{OEIS_URL}/search?q=id:A000001&fmt=text"
-    assert oeis_url("A000001", fmt="bfile") == f"{OEIS_URL}/A000001/b000001.txt"
-    assert oeis_url("A000001", fmt="graph") == f"{OEIS_URL}/A000001/graph?png=1"
+    assert (
+        oeis_url("A000001", fmt="json")
+        == f"{OEIS_URL}/search?q=id:A000001&fmt=json"
+    )
+    assert (
+        oeis_url("A000001", fmt="text")
+        == f"{OEIS_URL}/search?q=id:A000001&fmt=text"
+    )
+    assert (
+        oeis_url("A000001", fmt="bfile") == f"{OEIS_URL}/A000001/b000001.txt"
+    )
+    assert (
+        oeis_url("A000001", fmt="graph") == f"{OEIS_URL}/A000001/graph?png=1"
+    )
 
 
 def test_oeis_url_normalizes_format_strings():
-    """Normalize format values by trimming whitespace and lowercasing."""
+    """Normalize format values: trim spaces and lowercase."""
     assert (
-        oeis_url("A000001", fmt=" JSON ") == f"{OEIS_URL}/search?q=id:A000001&fmt=json"
+        oeis_url("A000001", fmt=" JSON ")
+        == f"{OEIS_URL}/search?q=id:A000001&fmt=json"
     )
 
 
@@ -68,7 +79,8 @@ def test_oeis_url_falls_back_to_default_for_unknown_format():
 def test_oeis_keyword_description_returns_expected_description():
     """Return wiki description text for a known OEIS keyword tag."""
     assert oeis_keyword_description("nonn") == (
-        "Displayed terms are nonnegative (later terms may still become negative)."
+        "Displayed terms are nonnegative (later terms may still become "
+        "negative)."
     )
 
 

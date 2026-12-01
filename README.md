@@ -1,12 +1,10 @@
 # oeis-tools
 
+[![PyPI](https://img.shields.io/pypi/v/oeis-tools?label=PyPI)](https://pypi.org/project/oeis-tools/)
 [![CI](https://github.com/oeistools/oeis-tools/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/oeistools/oeis-tools/actions/workflows/tests.yml?query=branch%3Amain)
-[![codecov](https://codecov.io/gh/oeistools/oeis-tools/graph/badge.svg?token=VS85S5ZKYO)](https://codecov.io/gh/oeistools/oeis-tools)
-[![PyPI version](https://img.shields.io/pypi/v/oeis-tools.svg?cacheSeconds=60)](https://pypi.org/project/oeis-tools/)
-[![Python versions](https://img.shields.io/pypi/pyversions/oeis-tools.svg)](https://pypi.org/project/oeis-tools/)
-[![Wheel](https://img.shields.io/pypi/wheel/oeis-tools.svg)](https://pypi.org/project/oeis-tools/)
-[![Package format](https://img.shields.io/pypi/format/oeis-tools.svg)](https://pypi.org/project/oeis-tools/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Python](https://img.shields.io/pypi/pyversions/oeis-tools)](https://pypi.org/project/oeis-tools/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](https://github.com/oeistools/oeis-tools/blob/main/LICENSE)
+[![Documentation](https://img.shields.io/badge/docs-MkDocs-blue)](https://oeistools.github.io/oeis-tools/)
 
 A focused Python toolkit for working with [OEIS](https://oeis.org) integer sequences: fetch metadata, parse b-files, plot sequence values, and generate citations.
 

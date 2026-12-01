@@ -32,10 +32,13 @@ from .utils import oeis_bfile, oeis_url
 
 
 def create_bfile(
-    oeis_id: str, data: list[int], offset: int = 1, output_path: str | None = None
+    oeis_id: str,
+    data: list[int],
+    offset: int = 1,
+    output_path: str | None = None,
 ) -> str:
     """
-    Create a b-file text file for a given OEIS sequence from a list of values.
+    Create the b-file of an OEIS sequence from a list of values.
 
     A b-file contains values of an integer sequence in the form:
     n a(n), one pair per line.
@@ -168,8 +171,8 @@ class BFile:
         Returns
         -------
         list[int] or None
-            A list of sequence values extracted from the b-file, or None if
-            the b-file could not be fetched or parsed.
+            A list of sequence values extracted from the b-file, or None
+            if the b-file could not be fetched or parsed.
         """
         return self.data
 
@@ -274,7 +277,8 @@ class BFile:
         )
 
         if use_log_magnitude:
-            # Matplotlib stores data as float; extremely large integers overflow.
+            # Matplotlib stores data as float; extremely large integers
+            # overflow.
             log10_2 = math.log10(2.0)
 
             def safe_log10_abs_int(value):
@@ -282,7 +286,8 @@ class BFile:
                 if absolute <= sys.float_info.max:
                     return math.log10(absolute)
 
-                # Compute log10(n) using bit-length scaling to avoid float overflow.
+                # Compute log10(n) using bit-length scaling to avoid
+                # float overflow.
                 shift = max(absolute.bit_length() - 53, 0)
                 mantissa = absolute >> shift
                 return math.log10(mantissa) + shift * log10_2

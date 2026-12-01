@@ -112,7 +112,9 @@ def test_bfile_plot_data_plots_values(monkeypatch):
     result = bfile.plot_data(show=False, color="black")
 
     assert result is None
-    assert fake_pyplot.axes.plot_calls == [([0, 1, 2], [2, 3, 5], {"color": "black"})]
+    assert fake_pyplot.axes.plot_calls == [
+        ([0, 1, 2], [2, 3, 5], {"color": "black"})
+    ]
     assert fake_pyplot.axes.title == "A000045 b-file data"
     assert fake_pyplot.axes.xlabel == "n"
     assert fake_pyplot.axes.ylabel == "A000045(n)"
@@ -301,7 +303,7 @@ def test_bfile_plot_data_raises_when_data_missing(monkeypatch):
 
 
 def test_bfile_plot_data_uses_log10_for_very_large_values(monkeypatch):
-    """Fallback to signed log10 plotting when values exceed float range."""
+    """Plot signed log10 when values exceed the float range."""
 
     class FakeAxes:
         def __init__(self):
@@ -459,9 +461,12 @@ def test_bfile_plot_data_style_joined(monkeypatch):
 
     fake_pyplot = FakePyplot()
     monkeypatch.setattr(
-        "oeis_tools.bfile.requests.get", lambda url, timeout: DummyResponse("0 2\n")
+        "oeis_tools.bfile.requests.get",
+        lambda url, timeout: DummyResponse("0 2\n"),
     )
-    monkeypatch.setitem(sys.modules, "matplotlib", SimpleNamespace(pyplot=fake_pyplot))
+    monkeypatch.setitem(
+        sys.modules, "matplotlib", SimpleNamespace(pyplot=fake_pyplot)
+    )
     monkeypatch.setitem(sys.modules, "matplotlib.pyplot", fake_pyplot)
 
     bfile = BFile("A000045")
@@ -471,7 +476,8 @@ def test_bfile_plot_data_style_joined(monkeypatch):
 
 def test_bfile_plot_data_invalid_style(monkeypatch):
     monkeypatch.setattr(
-        "oeis_tools.bfile.requests.get", lambda url, timeout: DummyResponse("0 2\n")
+        "oeis_tools.bfile.requests.get",
+        lambda url, timeout: DummyResponse("0 2\n"),
     )
     bfile = BFile("A000045")
     with pytest.raises(ValueError, match="plot_style must be one of"):
@@ -480,7 +486,8 @@ def test_bfile_plot_data_invalid_style(monkeypatch):
 
 def test_bfile_plot_data_matplotlib_missing(monkeypatch):
     monkeypatch.setattr(
-        "oeis_tools.bfile.requests.get", lambda url, timeout: DummyResponse("0 2\n")
+        "oeis_tools.bfile.requests.get",
+        lambda url, timeout: DummyResponse("0 2\n"),
     )
     bfile = BFile("A000045")
 
@@ -495,7 +502,9 @@ def test_bfile_plot_data_matplotlib_missing(monkeypatch):
 
     monkeypatch.setattr(builtins, "__import__", fake_import)
 
-    with pytest.raises(ImportError, match="matplotlib is required for plotting"):
+    with pytest.raises(
+        ImportError, match="matplotlib is required for plotting"
+    ):
         bfile.plot_data(show=False)
 
 
@@ -533,13 +542,17 @@ def test_bfile_plot_data_huge_log10_line(monkeypatch):
         "oeis_tools.bfile.requests.get",
         lambda url, timeout: DummyResponse(f"0 0\n1 {huge}\n"),
     )
-    monkeypatch.setitem(sys.modules, "matplotlib", SimpleNamespace(pyplot=fake_pyplot))
+    monkeypatch.setitem(
+        sys.modules, "matplotlib", SimpleNamespace(pyplot=fake_pyplot)
+    )
     monkeypatch.setitem(sys.modules, "matplotlib.pyplot", fake_pyplot)
 
     bfile = BFile("A000045")
     bfile.plot_data(show=False, plot_style="line")
     assert len(fake_pyplot.axes.plot_calls) == 1
-    assert fake_pyplot.axes.plot_calls[0][1][1] == pytest.approx(400.0, rel=1e-6)
+    assert fake_pyplot.axes.plot_calls[0][1][1] == pytest.approx(
+        400.0, rel=1e-6
+    )
 
 
 def test_bfile_plot_data_existing_title_combined(monkeypatch):
@@ -574,9 +587,12 @@ def test_bfile_plot_data_existing_title_combined(monkeypatch):
 
     fake_pyplot = FakePyplot()
     monkeypatch.setattr(
-        "oeis_tools.bfile.requests.get", lambda url, timeout: DummyResponse("0 2\n")
+        "oeis_tools.bfile.requests.get",
+        lambda url, timeout: DummyResponse("0 2\n"),
     )
-    monkeypatch.setitem(sys.modules, "matplotlib", SimpleNamespace(pyplot=fake_pyplot))
+    monkeypatch.setitem(
+        sys.modules, "matplotlib", SimpleNamespace(pyplot=fake_pyplot)
+    )
     monkeypatch.setitem(sys.modules, "matplotlib.pyplot", fake_pyplot)
 
     bfile = BFile("A000045")
@@ -616,9 +632,12 @@ def test_bfile_plot_data_get_title_typeerror(monkeypatch):
 
     fake_pyplot = FakePyplot()
     monkeypatch.setattr(
-        "oeis_tools.bfile.requests.get", lambda url, timeout: DummyResponse("0 2\n")
+        "oeis_tools.bfile.requests.get",
+        lambda url, timeout: DummyResponse("0 2\n"),
     )
-    monkeypatch.setitem(sys.modules, "matplotlib", SimpleNamespace(pyplot=fake_pyplot))
+    monkeypatch.setitem(
+        sys.modules, "matplotlib", SimpleNamespace(pyplot=fake_pyplot)
+    )
     monkeypatch.setitem(sys.modules, "matplotlib.pyplot", fake_pyplot)
 
     bfile = BFile("A000045")

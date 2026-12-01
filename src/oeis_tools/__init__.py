@@ -2,14 +2,15 @@
 # Copyright (c) 2025 EnriquePH
 
 """
-oeis_tools: A Python package for reading and manipulating data from OEIS.org.
+oeis_tools: read and manipulate data from OEIS.org.
 
-This package provides an object-oriented interface to fetch, parse, and work with
-integer sequences from the Online Encyclopedia of Integer Sequences (OEIS).
-It follows PEP 8 style guidelines and emphasizes OOP principles for extensibility.
+This package provides an object-oriented interface to fetch, parse, and
+work with integer sequences from the Online Encyclopedia of Integer
+Sequences (OEIS). It follows PEP 8 style guidelines and emphasizes OOP
+principles for extensibility.
 
 Key components:
-- Sequence: Core class for representing and interacting with OEIS sequences.
+- Sequence: core class to represent and work with OEIS sequences.
 
 Example usage:
     from oeis_tools import Sequence
@@ -23,7 +24,13 @@ For more details, refer to the documentation in individual modules.
 from .__version__ import __version__
 from .bfile import BFile
 from .sequence import Sequence
-from .utils import OEIS_URL, check_id, oeis_bfile, oeis_keyword_description, oeis_url
+from .utils import (
+    OEIS_URL,
+    check_id,
+    oeis_bfile,
+    oeis_keyword_description,
+    oeis_url,
+)
 
 __all__ = [
     "__version__",

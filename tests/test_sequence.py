@@ -45,7 +45,7 @@ class DummyBinaryResponse:
 
 
 class DummyBFile:
-    """Simple placeholder used to avoid network calls in ``Sequence``."""
+    """Placeholder that avoids network calls in ``Sequence``."""
 
     def __init__(self, oeis_id):
         """Keep the sequence ID passed by ``Sequence``."""
@@ -65,7 +65,7 @@ class DummyBFile:
 
 
 def test_sequence_parses_json_fields_and_builds_links(monkeypatch):
-    """Parse key OEIS fields, datetimes, links, and b-file integration."""
+    """Parse OEIS fields, datetimes, links and the b-file."""
     payload = [
         {
             "id": "M1234 N5678",
@@ -132,7 +132,9 @@ def test_sequence_propagates_http_error(monkeypatch):
     """Propagate HTTP errors from the JSON endpoint."""
 
     def fake_get(url, timeout):
-        return DummyResponse(payload=None, error=requests.HTTPError("request failed"))
+        return DummyResponse(
+            payload=None, error=requests.HTTPError("request failed")
+        )
 
     monkeypatch.setattr("oeis_tools.sequence.requests.get", fake_get)
 
@@ -283,9 +285,18 @@ def test_sequence_get_xref_ids_extracts_unique_oeis_ids(monkeypatch):
             "id": "M0001 N0001",
             "xref": [
                 "Essentially the partial sums of A001468.",
-                "Cf. A000201, A001622, A003622, A022342, A026351, A035336, A060143.",
-                "Cf. A004919, A004920, A004921, A004922, A004923, A004924, A004925.",
-                "Cf. A004926, A004927, A004928, A004929, A004930, A004931, A004932.",
+                (
+                    "Cf. A000201, A001622, A003622, A022342, A026351, "
+                    "A035336, A060143."
+                ),
+                (
+                    "Cf. A004919, A004920, A004921, A004922, A004923, "
+                    "A004924, A004925."
+                ),
+                (
+                    "Cf. A004926, A004927, A004928, A004929, A004930, "
+                    "A004931, A004932."
+                ),
                 "Cf. A004933, A004934, A004935, A004976, A090909, A000201.",
             ],
             "link": [],
@@ -371,7 +382,7 @@ def test_sequence_get_data_values_ignores_non_numeric_fragments(monkeypatch):
 
 
 def test_sequence_get_keyword_description_returns_lookup_value(monkeypatch):
-    """Resolve keyword descriptions through the sequence helper method."""
+    """Resolve keyword descriptions through the sequence helper."""
     payload = [{"id": "M0001 N0001", "keyword": "nonn, easy", "link": []}]
 
     monkeypatch.setattr(
@@ -382,7 +393,8 @@ def test_sequence_get_keyword_description_returns_lookup_value(monkeypatch):
 
     seq = Sequence("A000001")
     assert seq.get_keyword_description("nonn") == (
-        "Displayed terms are nonnegative (later terms may still become negative)."
+        "Displayed terms are nonnegative (later terms may still become "
+        "negative)."
     )
     assert seq.get_keyword_description("easy") == (
         "It is easy to produce terms of this sequence."
@@ -391,7 +403,7 @@ def test_sequence_get_keyword_description_returns_lookup_value(monkeypatch):
 
 
 def test_sequence_get_keyword_description_normalizes_tag_input(monkeypatch):
-    """Normalize case/whitespace and handle empty input for keyword lookup."""
+    """Keyword lookup ignores case and spaces; empty input is fine."""
     payload = [{"id": "M0001 N0001", "keyword": "nonn, easy", "link": []}]
 
     monkeypatch.setattr(
@@ -488,7 +500,8 @@ def test_sequence_get_graph_image_returns_bytes_without_ipython(monkeypatch):
     assert result == png_bytes
 
 
-# ---- Tests for get_data_values with different input types (lines 257-260) ----
+# ---- Tests for get_data_values with different input types (lines
+# 257-260) ----
 
 
 def test_sequence_get_data_values_from_list_data(monkeypatch):
@@ -508,8 +521,8 @@ def test_sequence_get_data_values_from_list_data(monkeypatch):
     monkeypatch.setattr("oeis_tools.sequence.BFile", DummyBFile)
 
     seq = Sequence("A000001")
-    # data is already parsed by __init__, but get_data_values uses data_raw
-    # We need to set data_raw to a list to hit the list branch
+    # data is already parsed by __init__, but get_data_values uses
+    # data_raw We need to set data_raw to a list to hit the list branch
     seq.data_raw = ["1", "2", "3"]
     seq.data = seq.data_raw  # make data also a list
     assert seq.get_data_values() == [1, 2, 3]
@@ -531,7 +544,7 @@ def test_sequence_get_data_values_from_non_standard_type(monkeypatch):
 
 
 def test_sequence_get_data_values_with_unconvertible_list_tokens(monkeypatch):
-    """Skip tokens that cannot be converted to int when data is a list."""
+    """Skip tokens that are not integers when data is a list."""
     payload = [{"id": "M0001 N0001", "link": []}]
 
     monkeypatch.setattr(
@@ -615,7 +628,9 @@ def test_parse_keywords_with_non_standard_input():
 # ---- Tests for get_graph_image WITH IPython (line 245) ----
 
 
-def test_sequence_get_graph_image_returns_ipython_image_when_available(monkeypatch):
+def test_sequence_get_graph_image_returns_ipython_image_when_available(
+    monkeypatch,
+):
     """Return IPython Image when IPython is available."""
     payload = [{"id": "M0001 N0001", "link": []}]
     png_bytes = b"\x89PNG\r\n\x1a\n" + b"ipython_test"
@@ -631,8 +646,8 @@ def test_sequence_get_graph_image_returns_ipython_image_when_available(monkeypat
     seq = Sequence("A000001")
     result = seq.get_graph_image(width=300, height=200)
 
-    # If IPython is installed, result is an Image object; if not, it's bytes
-    # Either way, the line should be covered
+    # If IPython is installed, result is an Image object; if not, it's
+    # bytes Either way, the line should be covered
     assert result is not None
 
 
@@ -640,7 +655,7 @@ def test_sequence_get_graph_image_returns_ipython_image_when_available(monkeypat
 
 
 def test_sequence_get_bibtex_includes_authors_date_url_and_title(monkeypatch):
-    """Build a BibTeX entry with authors, creation date, title, and URL."""
+    """Build a BibTeX entry with authors, date, title and URL."""
     payload = [
         {
             "id": "M1234 N5678",
@@ -674,8 +689,10 @@ def test_sequence_get_bibtex_includes_authors_date_url_and_title(monkeypatch):
     assert "url          = {https://oeis.org/A000045}" in bibtex
 
 
-def test_sequence_get_bibtex_falls_back_without_authors_or_created_date(monkeypatch):
-    """Use a default author and empty date fields when data is missing."""
+def test_sequence_get_bibtex_falls_back_without_authors_or_created_date(
+    monkeypatch,
+):
+    """Use a default author and empty dates when data is missing."""
     payload = [{"id": "M0001 N0001", "link": []}]
 
     monkeypatch.setattr(

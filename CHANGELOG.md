@@ -6,6 +6,14 @@ All notable changes to oeis-tools are listed here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- The README shows five badges (PyPI, CI, Python, licence,
+  documentation), and its licence link works on PyPI.
+- The code keeps to 79 characters per line and 72 in comments and
+  docstrings (ruff `line-length = 79`, `max-doc-length = 72`). Nothing
+  changes for users.
+
 ### Removed
 
 - **INCOMPATIBLE:** Python 3.9 is no longer supported; oeis-tools needs
