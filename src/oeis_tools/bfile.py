@@ -254,7 +254,7 @@ class BFile:
             )
 
         try:
-            import matplotlib.pyplot as plt  # pylint: disable=import-outside-toplevel
+            import matplotlib.pyplot as plt
         except ImportError as exc:
             raise ImportError(
                 "matplotlib is required for plotting. "
