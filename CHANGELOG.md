@@ -1,0 +1,18 @@
+# Changelog
+
+All notable changes to oeis-tools are listed here. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
+[Semantic Versioning](https://semver.org/).
+
+## [Unreleased]
+
+### Removed
+
+- **INCOMPATIBLE:** Python 3.9 is no longer supported; oeis-tools needs
+  Python 3.10 or later. 3.9 reached its end of life in October 2025, and
+  CI can no longer test it. CI now tests Python 3.10 to 3.14.
+
+## [0.2.1]
+
+Earlier versions are described in the
+[GitHub releases](https://github.com/oeistools/oeis-tools/releases).

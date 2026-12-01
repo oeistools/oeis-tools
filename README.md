@@ -39,7 +39,7 @@ A focused Python toolkit for working with [OEIS](https://oeis.org) integer seque
 
 ## Requirements
 
-- Python 3.9+
+- Python 3.10+
 - `requests` (installed automatically)
 - Optional: `matplotlib` for plotting (`pip install oeis-tools[plot]`)
 
