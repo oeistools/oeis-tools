@@ -13,12 +13,15 @@ All notable changes to oeis-tools are listed here. The format follows
 - The code keeps to 79 characters per line and 72 in comments and
   docstrings (ruff `line-length = 79`, `max-doc-length = 72`). Nothing
   changes for users.
+- The `dev` extra needs `twine>=6.2` (was 5.1).
 
 ### Removed
 
 - **INCOMPATIBLE:** Python 3.9 is no longer supported; oeis-tools needs
   Python 3.10 or later. 3.9 reached its end of life in October 2025, and
   CI can no longer test it. CI now tests Python 3.10 to 3.14.
+- Dependabot (`.github/dependabot.yml`): dependencies and GitHub Actions
+  are updated by hand, as in ER2.
 
 ## [0.2.1]
 
