@@ -1,6 +1,6 @@
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
-    rev: v4.6.0
+    rev: v6.0.0
     hooks:
       - id: trailing-whitespace
       - id: end-of-file-fixer
@@ -9,10 +9,13 @@ repos:
       - id: check-added-large-files
 
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.6.9
+    rev: v0.17.7
     hooks:
-      # Run the linter
-      - id: ruff
+      # Run the linter (Python files only)
+      - id: ruff-check
         args: [ --fix ]
-      # Run the formatter
+        types_or: [ python, pyi ]
+      # Run the formatter (Python files only, not the code blocks in
+      # README.md)
       - id: ruff-format
+        types_or: [ python, pyi ]
